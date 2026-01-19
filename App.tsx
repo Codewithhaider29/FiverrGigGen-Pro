@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { createRoot } from 'react-dom/client';
 import { Controls } from './components/Controls';
 import { Preview } from './components/Preview';
 import { ApiKeyModal } from './components/ApiKeyModal';

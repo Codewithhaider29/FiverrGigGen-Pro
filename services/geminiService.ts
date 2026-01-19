@@ -141,12 +141,16 @@ ${negativePrompt}
 };
 
 const extractImage = (response: GenerateContentResponse): string => {
-  for (const part of response.candidates?.[0]?.content?.parts || []) {
+  if (!response.candidates || response.candidates.length === 0) {
+    throw new Error("No candidates returned. The request might have been blocked by safety settings.");
+  }
+  
+  for (const part of response.candidates[0].content?.parts || []) {
     if (part.inlineData) {
       return `data:image/png;base64,${part.inlineData.data}`;
     }
   }
-  throw new Error("No image generated in response.");
+  throw new Error("No image data found in the response. The model may have generated text instead of an image.");
 };
 
 export const generateGigImage = async (config: GigConfig): Promise<string> => {
